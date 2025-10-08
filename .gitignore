@@ -1,2 +1,4 @@
 data/bingo/advancement/bingo
 data/bingo/function/bingo
+bingo_items.txt
+data/bingo/function/check_win.mcfunction

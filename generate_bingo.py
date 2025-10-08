@@ -6,10 +6,14 @@ os.makedirs("data/bingo/advancement/bingo", exist_ok=True)
 os.makedirs("data/bingo/function/bingo", exist_ok=True)
 
 # The list of items to use
-items = []
-with open('bingo_items.txt', 'r') as f:
-    for line in f:
-        items.append(line.strip())
+try:
+    with open('bingo_items.txt', 'r') as f:
+        items = [line.strip() for line in f if line.strip()]
+except FileNotFoundError:
+    print(f"Error: The file was not found. Please create it and list your items.")
+    exit()
+
+total_items = len(items)
 
 # Generate root advancement
 root_adv_data = {
@@ -31,12 +35,13 @@ with open('data/bingo/advancement/bingo/root.json', 'w') as f:
     json.dump(root_adv_data, f, indent=4)
 
 # Generate individual item advancements and functions
-for item in items:
+for  item in items:
     item_id = item.split(':')[-1]
-    
+
     # 1. Generate function file
     function_content = f"""scoreboard players add @s bingo_progress 1
-tellraw @a [{{"text":"<","color":"white","bold":true}},{{"selector":"@s","color":"aqua"}},{{"text":">","color":"white","bold":true}},{{"text":" has got {item_id.replace('_', ' ')}.","color":"gold"}},{{"text":" <","color":"white","bold":true}},{{"score":{{"name":"@s","objective":"bingo_progress"}},"color":"red"}},{{"text":"/{len(items)}>","color":"white","bold":true}}]
+tellraw @a [{{"text":"L","color":"#fead3f"}},{{"text":"S","color":"#f18a58"}},{{"text":"U","color":"#e46771"}},{{"text":"V","color":"#d7458b"}},{{"text":"E","color":"#ca22a4"}},{{"text":"S ","color":"dark_purple"}},{{"text":"Bingo >> ","color":"dark_purple"}},{{"selector":"@s", "color":"white"}},{{"text":" has got ","color":"gold"}},{{"text":"{item_id.replace('_', ' ')}", "color":"yellow", "bold":true}},{{"text":" <","color":"white","bold":true}},{{"score":{{"name":"@s","objective":"bingo_progress"}},"color":"red", "bold":true}},{{"text":"/{total_items}>","color":"white","bold":true}}]
+function bingo:check_win
 """
     with open(f'data/bingo/function/bingo/{item_id}.mcfunction', 'w') as f:
         f.write(function_content)
@@ -68,3 +73,18 @@ tellraw @a [{{"text":"<","color":"white","bold":true}},{{"selector":"@s","color"
     }
     with open(f'data/bingo/advancement/bingo/got_{item_id}.json', 'w') as f:
         json.dump(adv_data, f, indent=4)
+
+# Generate the check_win function
+check_win_content = f"""execute as @s[scores={{bingo_progress={total_items}}}] run function bingo:bingo/win
+"""
+with open(f'data/bingo/function/check_win.mcfunction', 'w') as f:
+    f.write(check_win_content)
+
+# Generate the win condition function
+win_function_content = """title @a title {"text":"BINGO!","color":"gold"}
+title @a subtitle {"text":"You got all the items!","color":"aqua"}
+tellraw @a [{"text":"L","color":"#fead3f"},{"text":"S","color":"#f18a58"},{"text":"U","color":"#e46771"},{"text":"V","color":"#d7458b"},{"text":"E","color":"#ca22a4"},{"text":"S ","color":"dark_purple"},{"text":"Bingo >> ","color":"dark_purple"},{"selector":"@s","color":"white"},{"text":" has gotten ","color":"gold"}, {"text":"BINGO!","color":"yellow","bold":true}]
+playsound minecraft:entity.villager.celebrate master @a ~ ~ ~ 1 1.5
+"""
+with open(f'data/bingo/function/bingo/win.mcfunction', 'w') as f:
+    f.write(win_function_content)
