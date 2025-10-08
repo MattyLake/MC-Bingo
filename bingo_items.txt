@@ -1,0 +1,2 @@
+minecraft:diamond
+minecraft:gold_ingot
