@@ -21,7 +21,7 @@ root_adv_data = {
         "icon": {"id": "minecraft:filled_map", "count": 1},
         "title": "LSUVES Bingo",
         "description": "Collect items to get a bingo!",
-        "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+        "background": "minecraft:gui/advancements/backgrounds/stone",
         "show_toast": False,
         "announce_to_chat": False
     },
