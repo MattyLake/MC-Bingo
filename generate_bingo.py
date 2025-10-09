@@ -75,16 +75,7 @@ function bingo:check_win
         json.dump(adv_data, f, indent=4)
 
 # Generate the check_win function
-check_win_content = f"""execute as @s[scores={{bingo_progress={total_items}}}] run function bingo:bingo/win
+check_win_content = f"""execute as @s[scores={{bingo_progress={total_items}}}] run function bingo:win
 """
 with open(f'data/bingo/function/check_win.mcfunction', 'w') as f:
     f.write(check_win_content)
-
-# Generate the win condition function
-win_function_content = """title @a title {"text":"BINGO!","color":"gold"}
-title @a subtitle {"text":"You got all the items!","color":"aqua"}
-tellraw @a [{"text":"L","color":"#fead3f"},{"text":"S","color":"#f18a58"},{"text":"U","color":"#e46771"},{"text":"V","color":"#d7458b"},{"text":"E","color":"#ca22a4"},{"text":"S ","color":"dark_purple"},{"text":"Bingo >> ","color":"dark_purple"},{"selector":"@s","color":"white"},{"text":" has gotten ","color":"gold"}, {"text":"BINGO!","color":"yellow","bold":true}]
-playsound minecraft:entity.villager.celebrate master @a ~ ~ ~ 1 1.5
-"""
-with open(f'data/bingo/function/bingo/win.mcfunction', 'w') as f:
-    f.write(win_function_content)
